@@ -1,0 +1,124 @@
+:root {
+  --frame-bg: #c0c0c0;
+  --border-light: #ffffff;
+  --border-mid: #dcdcdc;
+  --border-dark: #7b7b7b;
+  --border-darker: #4d4d4d;
+
+  --led-bg: #1a0000;
+  --led-color: #ff2b2b;
+
+  --cell-bg: #c0c0c0;
+  --cell-border-light: #ffffff;
+  --cell-border-dark: #7b7b7b;
+
+  --font: 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+}
+
+.game {
+  background: var(--frame-bg);
+  padding: 10px;
+  border-radius: 6px;
+  border-top: 4px solid var(--border-light);
+  border-left: 4px solid var(--border-light);
+  border-right: 4px solid var(--border-darker);
+  border-bottom: 4px solid var(--border-darker);
+  width: 300px;
+}
+
+.top-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--frame-bg);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-top: 3px solid var(--border-darker);
+  border-left: 3px solid var(--border-darker);
+  border-right: 3px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+}
+
+.led-display {
+  background: var(--led-bg);
+  padding: 4px 6px;
+  display: flex;
+  gap: 3px;
+  border-top: 2px solid var(--border-darker);
+  border-left: 2px solid var(--border-darker);
+  border-right: 2px solid var(--border-mid);
+  border-bottom: 2px solid var(--border-mid);
+}
+
+.led-digit {
+  width: 18px;
+  height: 30px;
+  background: var(--led-bg);
+  color: var(--led-color);
+  font-family: var(--font);
+  font-weight: bold;
+  font-size: 26px;
+  line-height: 30px;
+  text-align: center;
+  text-shadow: 0 0 6px var(--led-color);
+}
+
+.smiley-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--frame-bg);
+  border-top: 3px solid var(--border-light);
+  border-left: 3px solid var(--border-light);
+  border-right: 3px solid var(--border-dark);
+  border-bottom: 3px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+
+.smiley-btn:active {
+  border-top: 3px solid var(--border-dark);
+  border-left: 3px solid var(--border-dark);
+  border-right: 3px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  background: var(--frame-bg);
+  border-top: 3px solid var(--border-darker);
+  border-left: 3px solid var(--border-darker);
+  border-right: 3px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: var(--cell-bg);
+  border-top: 3px solid var(--cell-border-light);
+  border-left: 3px solid var(--cell-border-light);
+  border-right: 3px solid var(--cell-border-dark);
+  border-bottom: 3px solid var(--cell-border-dark);
+  padding: 0;
+  cursor: pointer;
+}
+
+.cell:active {
+  border: 1px solid var(--cell-border-dark);
+  background: #b0b0b0;
+}
